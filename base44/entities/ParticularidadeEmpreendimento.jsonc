@@ -1,0 +1,112 @@
+{
+  "name": "ParticularidadeEmpreendimento",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "titulo_particularidade": {
+      "type": "string",
+      "description": "T\u00edtulo da particularidade"
+    },
+    "descricao_particularidade": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada da particularidade"
+    },
+    "meio_formalizacao": {
+      "type": "string",
+      "enum": [
+        "Reuni\u00e3o Presencial",
+        "Reuni\u00e3o Virtual/Call",
+        "E-mail",
+        "WhatsApp",
+        "Telefone",
+        "Documento F\u00edsico",
+        "Outros"
+      ],
+      "description": "Como a informa\u00e7\u00e3o foi formalizada"
+    },
+    "data_formalizacao": {
+      "type": "string",
+      "format": "date",
+      "description": "Data em que a particularidade foi formalizada"
+    },
+    "participantes": {
+      "type": "array",
+      "description": "Lista de participantes envolvidos",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "empresa": {
+            "type": "string"
+          },
+          "funcao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "disciplinas_impactadas": {
+      "type": "array",
+      "description": "Disciplinas que s\u00e3o impactadas por esta particularidade",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Arquitetura",
+          "Estrutura",
+          "Civil",
+          "El\u00e9trica",
+          "Hidr\u00e1ulica",
+          "Inc\u00eandio",
+          "Climatiza\u00e7\u00e3o",
+          "Todas"
+        ]
+      }
+    },
+    "tipo_impacto": {
+      "type": "string",
+      "enum": [
+        "Kickoff",
+        "An\u00e1lise de Projetos",
+        "Vistoria de Obras",
+        "Todas as Fases"
+      ],
+      "description": "Em que fase do processo esta particularidade se aplica"
+    },
+    "prioridade": {
+      "type": "string",
+      "enum": [
+        "Baixa",
+        "M\u00e9dia",
+        "Alta",
+        "Cr\u00edtica"
+      ],
+      "default": "M\u00e9dia",
+      "description": "N\u00edvel de prioridade da particularidade"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Ativa",
+        "Conclu\u00edda",
+        "Cancelada"
+      ],
+      "default": "Ativa",
+      "description": "Status atual da particularidade"
+    },
+    "observacoes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es adicionais"
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "titulo_particularidade",
+    "descricao_particularidade",
+    "data_formalizacao"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Execucao",
+  "type": "object",
+  "properties": {
+    "dia_planejado": {
+      "type": "string",
+      "format": "date",
+      "description": "Data planejada para execu\u00e7\u00e3o da atividade"
+    },
+    "usuario": {
+      "type": "string",
+      "description": "Usu\u00e1rio respons\u00e1vel pela execu\u00e7\u00e3o"
+    },
+    "descricao_atividade": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o da atividade a ser executada"
+    },
+    "tempo_inicio": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora de in\u00edcio da execu\u00e7\u00e3o"
+    },
+    "tempo_termino": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora de t\u00e9rmino da execu\u00e7\u00e3o"
+    }
+  },
+  "required": [
+    "dia_planejado",
+    "usuario",
+    "descricao_atividade",
+    "tempo_inicio"
+  ]
+}

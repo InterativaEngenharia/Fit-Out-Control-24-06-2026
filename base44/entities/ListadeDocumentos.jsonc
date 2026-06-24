@@ -1,0 +1,193 @@
+{
+  "name": "ListadeDocumentos",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "tipo_documento": {
+      "type": "string",
+      "enum": [
+        "Relat\u00f3rio Di\u00e1rio de Obra (RDO)",
+        "Lista de Documentos",
+        "Relat\u00f3rio de Atividades",
+        "Outro"
+      ],
+      "default": "Lista de Documentos",
+      "description": "Tipo do documento"
+    },
+    "numero_relatorio": {
+      "type": "string",
+      "description": "N\u00famero sequencial do relat\u00f3rio"
+    },
+    "data_relatorio": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do relat\u00f3rio"
+    },
+    "dia_semana": {
+      "type": "string",
+      "description": "Dia da semana do relat\u00f3rio"
+    },
+    "obra_nome": {
+      "type": "string",
+      "description": "Nome da obra (RPD/MOST MOEMA ou similar)"
+    },
+    "obra_local": {
+      "type": "string",
+      "description": "Local da obra"
+    },
+    "contratada": {
+      "type": "string",
+      "description": "Nome da empresa contratada"
+    },
+    "responsavel": {
+      "type": "string",
+      "description": "Nome do respons\u00e1vel"
+    },
+    "contrato": {
+      "type": "string",
+      "description": "N\u00famero ou descri\u00e7\u00e3o do contrato"
+    },
+    "prazo_contratual": {
+      "type": "string",
+      "description": "Prazo contratual em dias"
+    },
+    "prazo_decorrido": {
+      "type": "string",
+      "description": "Prazo decorrido em dias"
+    },
+    "prazo_vencer": {
+      "type": "string",
+      "description": "Prazo a vencer em dias"
+    },
+    "condicao_climatica": {
+      "type": "object",
+      "description": "Condi\u00e7\u00e3o clim\u00e1tica do dia",
+      "properties": {
+        "manha_tempo": {
+          "type": "string",
+          "enum": [
+            "Claro",
+            "Nublado",
+            "Chuvoso"
+          ],
+          "description": "Tempo pela manh\u00e3"
+        },
+        "manha_condicao": {
+          "type": "string",
+          "enum": [
+            "Pratic\u00e1vel",
+            "Impratic\u00e1vel"
+          ],
+          "description": "Condi\u00e7\u00e3o de trabalho pela manh\u00e3"
+        },
+        "tarde_tempo": {
+          "type": "string",
+          "enum": [
+            "Claro",
+            "Nublado",
+            "Chuvoso"
+          ],
+          "description": "Tempo pela tarde"
+        },
+        "tarde_condicao": {
+          "type": "string",
+          "enum": [
+            "Pratic\u00e1vel",
+            "Impratic\u00e1vel"
+          ],
+          "description": "Condi\u00e7\u00e3o de trabalho pela tarde"
+        }
+      }
+    },
+    "equipes_campo": {
+      "type": "object",
+      "description": "Equipes de campo e m\u00e3o de obra",
+      "properties": {
+        "engenheiro_pleno": {
+          "type": "number",
+          "description": "Quantidade de engenheiros pleno"
+        },
+        "engenheiro_senior": {
+          "type": "number",
+          "description": "Quantidade de engenheiros s\u00eanior"
+        },
+        "administrativo": {
+          "type": "number",
+          "description": "Quantidade de administrativos"
+        },
+        "terceiros": {
+          "type": "number",
+          "description": "Quantidade de terceiros"
+        }
+      }
+    },
+    "atividades_realizadas": {
+      "type": "array",
+      "description": "Lista de atividades realizadas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "number"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ocorrencias": {
+      "type": "array",
+      "description": "Lista de ocorr\u00eancias",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "number"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fotos": {
+      "type": "array",
+      "description": "Galeria de fotos do documento",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "legenda": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "observacoes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es gerais do documento"
+    },
+    "status_documento": {
+      "type": "string",
+      "enum": [
+        "Rascunho",
+        "Em An\u00e1lise",
+        "Aprovado",
+        "Arquivado"
+      ],
+      "default": "Rascunho",
+      "description": "Status do documento"
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "tipo_documento",
+    "data_relatorio"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "name": "FormularioVistoria",
+  "type": "object",
+  "properties": {
+    "nome_formulario": {
+      "type": "string",
+      "description": "Nome do formul\u00e1rio de vistoria"
+    },
+    "descricao_formulario": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do formul\u00e1rio"
+    },
+    "status_formulario": {
+      "type": "string",
+      "enum": [
+        "Ativo",
+        "Inativo"
+      ],
+      "default": "Ativo",
+      "description": "Status do formul\u00e1rio"
+    },
+    "layout_relatorio": {
+      "type": "string",
+      "enum": [
+        "vertical",
+        "horizontal"
+      ],
+      "default": "vertical",
+      "description": "Layout do relat\u00f3rio: vertical (pergunta e resposta lado a lado) ou horizontal (pergunta em cima, resposta embaixo)"
+    },
+    "nome_tipo_vistoria": {
+      "type": "string",
+      "default": "VISTORIA DE OBRA",
+      "description": "Nome do tipo de vistoria que aparece na capa do relat\u00f3rio"
+    },
+    "secoes": {
+      "type": "array",
+      "description": "Se\u00e7\u00f5es do formul\u00e1rio em formato JSON",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome_secao": {
+            "type": "string"
+          },
+          "perguntas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pergunta": {
+                  "type": "string"
+                },
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "select",
+                    "text",
+                    "textarea",
+                    "checkbox",
+                    "file",
+                    "date",
+                    "signature"
+                  ],
+                  "default": "select"
+                },
+                "opcoes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "texto": {
+                        "type": "string"
+                      },
+                      "cor": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "obrigatoria": {
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "nome_formulario",
+    "secoes"
+  ]
+}

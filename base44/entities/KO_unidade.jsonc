@@ -1,0 +1,149 @@
+{
+  "name": "KO_unidade",
+  "type": "object",
+  "properties": {
+    "id_unidade": {
+      "type": "string",
+      "description": "ID da unidade vinculada (chave estrangeira para UnidadeEmpreendimento)"
+    },
+    "id_anterior": {
+      "type": "string",
+      "description": "ID do registro original que foi editado"
+    },
+    "item_ko": {
+      "type": "string",
+      "description": "Item do Kick Off"
+    },
+    "descricao_ko": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do Kick Off"
+    },
+    "comentario_ko": {
+      "type": "string",
+      "description": "Coment\u00e1rio do Kick Off"
+    },
+    "replica_ko": {
+      "type": "string",
+      "description": "R\u00e9plica do Kick Off"
+    },
+    "treplica_ko": {
+      "type": "string",
+      "description": "Tr\u00e9plica do Kick Off"
+    },
+    "imagem_ko": {
+      "type": "string",
+      "description": "URL da imagem do Kick Off"
+    },
+    "comentario_im_ko": {
+      "type": "string",
+      "description": "Coment\u00e1rio da imagem do Kick Off"
+    },
+    "disciplina_ko": {
+      "type": "string",
+      "description": "Disciplina do Kick Off"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pendente",
+        "Em Andamento",
+        "Conclu\u00eddo",
+        "Editado",
+        "Exclu\u00eddo",
+        "Obsoleto"
+      ],
+      "default": "Pendente",
+      "description": "Status do Kick Off"
+    },
+    "data_inclusao_ko": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data de inclus\u00e3o do Kick Off"
+    },
+    "emissao_ko": {
+      "type": "string",
+      "enum": [
+        "1\u00aa Emiss\u00e3o",
+        "2\u00aa Emiss\u00e3o",
+        "3\u00aa Emiss\u00e3o",
+        "4\u00aa Emiss\u00e3o",
+        "5\u00aa Emiss\u00e3o"
+      ],
+      "default": "1\u00aa Emiss\u00e3o",
+      "description": "Emiss\u00e3o do Kick Off"
+    },
+    "data_reuniao": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data da reuni\u00e3o"
+    },
+    "hora_reuniao": {
+      "type": "string",
+      "description": "Hora da reuni\u00e3o"
+    },
+    "participantes_interativa": {
+      "type": "string",
+      "description": "Participantes da Interativa"
+    },
+    "participantes_condominio": {
+      "type": "string",
+      "description": "Participantes do Condom\u00ednio"
+    },
+    "participantes_locatario": {
+      "type": "string",
+      "description": "Participantes do Locat\u00e1rio"
+    },
+    "os_numero": {
+      "type": "string",
+      "description": "N\u00famero da OS"
+    },
+    "empreendimento_gerenciadora": {
+      "type": "string",
+      "description": "Empreendimento/Gerenciadora"
+    },
+    "torre_pavimento_conjunto": {
+      "type": "string",
+      "description": "Torre/Pavimento/Conjunto"
+    },
+    "metros_quadrados": {
+      "type": "string",
+      "description": "Metros quadrados"
+    },
+    "escopo_servicos_interativa": {
+      "type": "string",
+      "description": "Escopo dos servi\u00e7os da Interativa"
+    },
+    "escopo_servicos_locatario": {
+      "type": "string",
+      "description": "Escopo dos servi\u00e7os do Locat\u00e1rio"
+    },
+    "data_envio_projetos": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data de envio dos projetos"
+    },
+    "data_inicio_atividades": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data de in\u00edcio das atividades em campo"
+    },
+    "data_previsao_ocupacao": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data de previs\u00e3o de ocupa\u00e7\u00e3o"
+    },
+    "particularidades": {
+      "type": "string",
+      "description": "Particularidades do projeto"
+    },
+    "outras_informacoes": {
+      "type": "string",
+      "description": "Outras informa\u00e7\u00f5es relevantes"
+    }
+  },
+  "required": [
+    "id_unidade",
+    "item_ko",
+    "status"
+  ]
+}

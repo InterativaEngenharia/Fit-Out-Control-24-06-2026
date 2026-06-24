@@ -1,0 +1,27 @@
+{
+  "name": "Comissionamento",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "nome_comissionamento": {
+      "type": "string",
+      "description": "Nome do documento de comissionamento"
+    },
+    "arquivo_comissionamento": {
+      "type": "string",
+      "description": "URL do arquivo PDF do comissionamento"
+    },
+    "descricao_comissionamento": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do documento de comissionamento"
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "nome_comissionamento",
+    "arquivo_comissionamento"
+  ]
+}

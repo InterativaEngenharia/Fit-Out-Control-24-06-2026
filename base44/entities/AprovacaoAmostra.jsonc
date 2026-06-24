@@ -1,0 +1,106 @@
+{
+  "name": "AprovacaoAmostra",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "titulo_capa": {
+      "type": "string",
+      "default": "RELAT\u00d3RIO",
+      "description": "T\u00edtulo principal da capa"
+    },
+    "subtitulo_capa": {
+      "type": "string",
+      "default": "Gerenciamento de Obra",
+      "description": "Subt\u00edtulo da capa (vermelho)"
+    },
+    "texto_rodape_capa": {
+      "type": "string",
+      "description": "Texto exibido no rodap\u00e9 vermelho da capa"
+    },
+    "cliente": {
+      "type": "string",
+      "description": "Nome do cliente"
+    },
+    "local": {
+      "type": "string",
+      "description": "Local da obra/amostra"
+    },
+    "solicitante": {
+      "type": "string",
+      "description": "Quem solicitou a amostra"
+    },
+    "obra": {
+      "type": "string",
+      "description": "Nome da obra"
+    },
+    "disciplina": {
+      "type": "string"
+    },
+    "data_relatorio": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de emiss\u00e3o do relat\u00f3rio"
+    },
+    "assunto_amostra": {
+      "type": "string",
+      "description": "Assunto da amostra"
+    },
+    "descricao_amostra": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada da amostra"
+    },
+    "fotos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "legenda": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Aprovado",
+        "Aprovado com Coment\u00e1rios",
+        "Reprovado",
+        "Pendente"
+      ],
+      "default": "Pendente"
+    },
+    "comentarios_status": {
+      "type": "string",
+      "description": "Coment\u00e1rios sobre o status da aprova\u00e7\u00e3o"
+    },
+    "aprovacoes": {
+      "type": "array",
+      "description": "Lista de aprova\u00e7\u00f5es e assinaturas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "parte": {
+            "type": "string",
+            "description": "Parte que aprova (ex: PARTAGE, CBRE)"
+          },
+          "nome_assinatura": {
+            "type": "string",
+            "description": "Nome/Assinatura"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "data_relatorio",
+    "assunto_amostra"
+  ]
+}

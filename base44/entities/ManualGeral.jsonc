@@ -1,0 +1,38 @@
+{
+  "name": "ManualGeral",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "nome_manual": {
+      "type": "string",
+      "description": "Nome do manual"
+    },
+    "tipo_manual": {
+      "type": "string",
+      "enum": [
+        "Manual de Opera\u00e7\u00e3o",
+        "Manual de Manuten\u00e7\u00e3o",
+        "Manual de Seguran\u00e7a",
+        "Manual do Propriet\u00e1rio",
+        "Outros"
+      ],
+      "description": "Tipo do manual"
+    },
+    "arquivo_manual": {
+      "type": "string",
+      "description": "URL do arquivo do manual"
+    },
+    "descricao_manual": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do manual"
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "nome_manual",
+    "arquivo_manual"
+  ]
+}

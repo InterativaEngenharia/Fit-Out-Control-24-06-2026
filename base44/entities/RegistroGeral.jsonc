@@ -1,0 +1,57 @@
+{
+  "name": "RegistroGeral",
+  "type": "object",
+  "properties": {
+    "descricao_registro": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do registro geral"
+    },
+    "tipo_registro": {
+      "type": "string",
+      "enum": [
+        "Kick Off",
+        "An\u00e1lise de Projetos",
+        "Vistoria de Obras"
+      ],
+      "description": "Tipo de registro"
+    },
+    "tipo_relatorio": {
+      "type": "string",
+      "description": "Tipo de relat\u00f3rio"
+    },
+    "disciplina": {
+      "type": "string",
+      "enum": [
+        "Arquitetura",
+        "Estrutura",
+        "Civil",
+        "El\u00e9trica",
+        "Hidr\u00e1ulica",
+        "Inc\u00eandio",
+        "Climatiza\u00e7\u00e3o"
+      ],
+      "description": "Disciplina do registro"
+    },
+    "emissao_registro": {
+      "type": "string",
+      "enum": [
+        "1\u00aa Emiss\u00e3o",
+        "2\u00aa Emiss\u00e3o",
+        "3\u00aa Emiss\u00e3o",
+        "4\u00aa Emiss\u00e3o",
+        "5\u00aa Emiss\u00e3o"
+      ],
+      "default": "1\u00aa Emiss\u00e3o",
+      "description": "Emiss\u00e3o do registro"
+    },
+    "numeracao": {
+      "type": "number",
+      "description": "Numera\u00e7\u00e3o sequencial por tipo e disciplina"
+    }
+  },
+  "required": [
+    "descricao_registro",
+    "tipo_registro",
+    "disciplina"
+  ]
+}

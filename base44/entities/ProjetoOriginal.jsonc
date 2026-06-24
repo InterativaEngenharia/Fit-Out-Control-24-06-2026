@@ -1,0 +1,41 @@
+{
+  "name": "ProjetoOriginal",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "nome_projeto": {
+      "type": "string",
+      "description": "Nome do projeto"
+    },
+    "disciplina_projeto": {
+      "type": "string",
+      "enum": [
+        "Arquitetura",
+        "Estrutura",
+        "Civil",
+        "El\u00e9trica",
+        "Hidr\u00e1ulica",
+        "Inc\u00eandio",
+        "Climatiza\u00e7\u00e3o",
+        "Outros"
+      ],
+      "description": "Disciplina do projeto"
+    },
+    "arquivo_projeto": {
+      "type": "string",
+      "description": "URL do arquivo do projeto"
+    },
+    "descricao_projeto": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do projeto"
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "nome_projeto",
+    "arquivo_projeto"
+  ]
+}

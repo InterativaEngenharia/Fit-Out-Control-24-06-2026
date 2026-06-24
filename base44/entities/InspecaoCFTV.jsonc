@@ -1,0 +1,236 @@
+{
+  "name": "InspecaoCFTV",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "data_inspecao": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da realiza\u00e7\u00e3o da inspe\u00e7\u00e3o"
+    },
+    "titulo_capa": {
+      "type": "string",
+      "default": "RELAT\u00d3RIO",
+      "description": "T\u00edtulo principal da capa"
+    },
+    "subtitulo_capa": {
+      "type": "string",
+      "default": "Gerenciamento de Obra",
+      "description": "Subt\u00edtulo da capa (vermelho)"
+    },
+    "texto_rodape_capa": {
+      "type": "string",
+      "description": "Texto exibido no rodap\u00e9 vermelho da capa"
+    },
+    "titulo_relatorio": {
+      "type": "string",
+      "description": "T\u00edtulo principal do relat\u00f3rio"
+    },
+    "subtitulo_relatorio": {
+      "type": "string",
+      "description": "Subt\u00edtulo do relat\u00f3rio"
+    },
+    "cliente": {
+      "type": "string",
+      "description": "Nome do cliente"
+    },
+    "revisao": {
+      "type": "string",
+      "description": "N\u00famero da revis\u00e3o do relat\u00f3rio"
+    },
+    "eng_responsavel": {
+      "type": "string",
+      "description": "Nome do Engenheiro Respons\u00e1vel"
+    },
+    "nome_arquivo": {
+      "type": "string",
+      "description": "Nome do arquivo (sem .pdf). Se n\u00e3o preenchido, usa padr\u00e3o ICFTV-xxxx"
+    },
+    "itens_documentacao": {
+      "type": "array",
+      "description": "Itens de Documenta\u00e7\u00e3o Cadastral (\u00fanico para todo o relat\u00f3rio)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "descricao": {
+            "type": "string"
+          },
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "N\u00e3o"
+            ],
+            "default": "OK"
+          },
+          "observacoes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "info_sistema": {
+      "type": "object",
+      "description": "Informa\u00e7\u00f5es do Sistema de CFTV",
+      "properties": {
+        "nvr1_fabricante_modelo": {
+          "type": "string",
+          "description": "NVR 1 - Fabricante/Modelo"
+        },
+        "nvr1_numero_serie": {
+          "type": "string",
+          "description": "NVR 1 - N\u00famero de S\u00e9rie"
+        },
+        "nvr1_processador": {
+          "type": "string",
+          "description": "NVR 1 - Processador"
+        },
+        "nvr1_storage": {
+          "type": "string",
+          "description": "NVR 1 - Storage"
+        },
+        "nvr1_network": {
+          "type": "string",
+          "description": "NVR 1 - Network"
+        },
+        "nvr1_versao_software": {
+          "type": "string",
+          "description": "NVR 1 - Vers\u00e3o Software"
+        },
+        "nvr2_fabricante_modelo": {
+          "type": "string",
+          "description": "NVR 2 - Fabricante/Modelo"
+        },
+        "nvr2_numero_serie": {
+          "type": "string",
+          "description": "NVR 2 - N\u00famero de S\u00e9rie"
+        },
+        "nvr2_processador": {
+          "type": "string",
+          "description": "NVR 2 - Processador"
+        },
+        "nvr2_storage": {
+          "type": "string",
+          "description": "NVR 2 - Storage"
+        },
+        "nvr2_network": {
+          "type": "string",
+          "description": "NVR 2 - Network"
+        },
+        "nvr2_versao_software": {
+          "type": "string",
+          "description": "NVR 2 - Vers\u00e3o Software"
+        },
+        "comentarios_sistema": {
+          "type": "string",
+          "description": "Coment\u00e1rios sobre o sistema"
+        }
+      }
+    },
+    "info_cameras": {
+      "type": "object",
+      "description": "Quantidades e Descri\u00e7\u00e3o das C\u00e2meras",
+      "properties": {
+        "dome_fabricante": {
+          "type": "string",
+          "description": "C\u00e2meras Dome - Fabricante"
+        },
+        "dome_modelo": {
+          "type": "string",
+          "description": "C\u00e2meras Dome - Modelo"
+        },
+        "ptz_fabricante": {
+          "type": "string",
+          "description": "C\u00e2meras PTZ - Fabricante"
+        },
+        "ptz_modelo": {
+          "type": "string",
+          "description": "C\u00e2meras PTZ - Modelo"
+        },
+        "bullet_fabricante": {
+          "type": "string",
+          "description": "C\u00e2meras Bullet - Fabricante"
+        },
+        "bullet_modelo": {
+          "type": "string",
+          "description": "C\u00e2meras Bullet - Modelo"
+        }
+      }
+    },
+    "pavimentos": {
+      "type": "array",
+      "description": "Pavimentos/Regi\u00f5es para teste de c\u00e2meras",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome_pavimento": {
+            "type": "string",
+            "description": "Nome do pavimento ou regi\u00e3o (Ex: T\u00e9rreo, 1\u00ba andar)"
+          },
+          "cameras": {
+            "type": "array",
+            "description": "Lista de c\u00e2meras testadas neste pavimento",
+            "items": {
+              "type": "object",
+              "properties": {
+                "foto": {
+                  "type": "string",
+                  "description": "URL da foto da c\u00e2mera"
+                },
+                "descricao": {
+                  "type": "string",
+                  "description": "Descri\u00e7\u00e3o da c\u00e2mera (Ex: Imagem n\u00edtida, focada, campo de vis\u00e3o conforme previsto em projeto)",
+                  "default": "Imagem n\u00edtida, focada, campo de vis\u00e3o conforme previsto em projeto"
+                },
+                "resultado": {
+                  "type": "string",
+                  "enum": [
+                    "OK",
+                    "NA"
+                  ],
+                  "default": "OK",
+                  "description": "Resultado do teste (OK ou N.A.)"
+                },
+                "comentario": {
+                  "type": "string",
+                  "description": "Coment\u00e1rio sobre o teste da c\u00e2mera"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "observacoes_gerais": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es gerais do relat\u00f3rio"
+    },
+    "assinaturas": {
+      "type": "array",
+      "description": "Assinaturas dos respons\u00e1veis",
+      "items": {
+        "type": "object",
+        "properties": {
+          "parte": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "assinatura_imagem": {
+            "type": "string",
+            "description": "URL da imagem da assinatura"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "data_inspecao",
+    "titulo_relatorio"
+  ]
+}

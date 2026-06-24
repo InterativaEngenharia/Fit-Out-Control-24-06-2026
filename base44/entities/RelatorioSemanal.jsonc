@@ -1,0 +1,231 @@
+{
+  "name": "RelatorioSemanal",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "titulo_capa": {
+      "type": "string",
+      "default": "RELAT\u00d3RIO",
+      "description": "T\u00edtulo principal da capa"
+    },
+    "subtitulo_capa": {
+      "type": "string",
+      "default": "Gerenciamento de Obra",
+      "description": "Subt\u00edtulo da capa (vermelho)"
+    },
+    "texto_rodape_capa": {
+      "type": "string",
+      "description": "Texto exibido no rodap\u00e9 vermelho da capa"
+    },
+    "numero_relatorio": {
+      "type": "number",
+      "description": "N\u00famero sequencial do relat\u00f3rio para a obra"
+    },
+    "nome_arquivo": {
+      "type": "string",
+      "description": "Nome do arquivo para o relat\u00f3rio PDF"
+    },
+    "data_inicio_semana": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de in\u00edcio da semana do relat\u00f3rio"
+    },
+    "data_fim_semana": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de fim da semana do relat\u00f3rio"
+    },
+    "fisico_previsto_total": {
+      "type": "number",
+      "description": "Avan\u00e7o f\u00edsico previsto total da obra (%)"
+    },
+    "fisico_real_total": {
+      "type": "number",
+      "description": "Avan\u00e7o f\u00edsico real total da obra (%)"
+    },
+    "efetivo": {
+      "type": "number",
+      "description": "N\u00famero de funcion\u00e1rios no per\u00edodo"
+    },
+    "avanco_fisico_acumulado": {
+      "type": "array",
+      "description": "Tabela de avan\u00e7o f\u00edsico acumulado por semana",
+      "items": {
+        "type": "object",
+        "properties": {
+          "semana": {
+            "type": "string",
+            "format": "date"
+          },
+          "planejado": {
+            "type": "number"
+          },
+          "realizado": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "avanco_financeiro_acumulado": {
+      "type": "array",
+      "description": "Tabela de avan\u00e7o financeiro acumulado por m\u00eas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mes": {
+            "type": "string"
+          },
+          "planejado": {
+            "type": "number"
+          },
+          "realizado": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "principais_atividades_semana": {
+      "type": "array",
+      "description": "Tabela de principais atividades executadas na semana",
+      "items": {
+        "type": "object",
+        "properties": {
+          "descricao": {
+            "type": "string"
+          },
+          "data_inicio_previsto": {
+            "type": "string",
+            "format": "date"
+          },
+          "data_inicio_real": {
+            "type": "string",
+            "format": "date"
+          },
+          "data_termino_previsto": {
+            "type": "string",
+            "format": "date"
+          },
+          "data_termino_real": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Conclu\u00eddo",
+              "Em Andamento",
+              "N\u00e3o Iniciado"
+            ]
+          },
+          "observacao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "atividades_proxima_semana_tabela": {
+      "type": "array",
+      "description": "Tabela de planejamento de atividades para a pr\u00f3xima semana",
+      "items": {
+        "type": "object",
+        "properties": {
+          "descricao": {
+            "type": "string"
+          },
+          "data_inicio_previsto": {
+            "type": "string",
+            "format": "date"
+          },
+          "data_inicio_real": {
+            "type": "string",
+            "format": "date"
+          },
+          "data_termino_previsto": {
+            "type": "string",
+            "format": "date"
+          },
+          "data_termino_real": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Conclu\u00eddo",
+              "Em Andamento",
+              "N\u00e3o Iniciado"
+            ]
+          },
+          "observacao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "caminho_critico": {
+      "type": "array",
+      "description": "Tabela de caminho cr\u00edtico",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "info1": {
+            "type": "string"
+          },
+          "info2": {
+            "type": "string"
+          },
+          "info3": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "impedimentos": {
+      "type": "string",
+      "description": "Impedimentos e problemas encontrados"
+    },
+    "fotos": {
+      "type": "array",
+      "description": "Galeria de fotos da semana",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "legenda": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "vistos": {
+      "type": "array",
+      "description": "Lista de vistos e aprova\u00e7\u00f5es",
+      "items": {
+        "type": "object",
+        "properties": {
+          "responsavel": {
+            "type": "string",
+            "description": "Respons\u00e1vel ou \u00e1rea (ex: Ger. Obra)"
+          },
+          "nome_visto": {
+            "type": "string",
+            "description": "Nome de quem deu o visto"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "data_inicio_semana",
+    "data_fim_semana"
+  ]
+}

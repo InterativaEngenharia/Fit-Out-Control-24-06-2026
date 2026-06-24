@@ -1,0 +1,81 @@
+{
+  "name": "AP_unidade",
+  "type": "object",
+  "properties": {
+    "id_unidade": {
+      "type": "string",
+      "description": "ID da unidade vinculada (chave estrangeira para UnidadeEmpreendimento)"
+    },
+    "id_anterior": {
+      "type": "string",
+      "description": "ID do registro original que foi editado"
+    },
+    "item_ap": {
+      "type": "string",
+      "description": "Item da AP"
+    },
+    "descricao_ap": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o da AP"
+    },
+    "comentario_ap": {
+      "type": "string",
+      "description": "Coment\u00e1rio da AP"
+    },
+    "replica_ap": {
+      "type": "string",
+      "description": "R\u00e9plica da AP"
+    },
+    "treplica_ap": {
+      "type": "string",
+      "description": "Tr\u00e9plica da AP"
+    },
+    "imagem_ap": {
+      "type": "string",
+      "description": "URL da imagem da AP"
+    },
+    "comentario_im_ap": {
+      "type": "string",
+      "description": "Coment\u00e1rio da imagem da AP"
+    },
+    "disciplina_ap": {
+      "type": "string",
+      "description": "Disciplina da an\u00e1lise de projeto"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pendente",
+        "Em Andamento",
+        "Conclu\u00eddo",
+        "Editado",
+        "Exclu\u00eddo",
+        "Obsoleto"
+      ],
+      "default": "Pendente",
+      "description": "Status da AP"
+    },
+    "data_inclusao_ap": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data de inclus\u00e3o da AP"
+    },
+    "emissao_ap": {
+      "type": "string",
+      "enum": [
+        "1\u00aa Emiss\u00e3o",
+        "2\u00aa Emiss\u00e3o",
+        "3\u00aa Emiss\u00e3o",
+        "4\u00aa Emiss\u00e3o",
+        "5\u00aa Emiss\u00e3o"
+      ],
+      "default": "1\u00aa Emiss\u00e3o",
+      "description": "Emiss\u00e3o da AP"
+    }
+  },
+  "required": [
+    "id_unidade",
+    "item_ap",
+    "status"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "UnidadeEmpreendimento",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento"
+    },
+    "unidade_empreendimento": {
+      "type": "string",
+      "description": "Identifica\u00e7\u00e3o da unidade"
+    },
+    "cliente_unidade": {
+      "type": "string",
+      "description": "Cliente da unidade"
+    },
+    "metragem_unidade": {
+      "type": "number",
+      "description": "Metragem da unidade em metros quadrados"
+    },
+    "escopo_unidade": {
+      "type": "string",
+      "description": "Escopo da unidade"
+    },
+    "contatos": {
+      "type": "string",
+      "description": "Contatos relacionados \u00e0 unidade"
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "unidade_empreendimento",
+    "cliente_unidade"
+  ]
+}

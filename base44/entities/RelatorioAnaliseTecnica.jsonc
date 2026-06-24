@@ -1,0 +1,544 @@
+{
+  "name": "RelatorioAnaliseTecnica",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento"
+    },
+    "id_unidade": {
+      "type": "string",
+      "description": "ID da unidade (opcional)"
+    },
+    "numero_os": {
+      "type": "string",
+      "description": "N\u00famero da OS"
+    },
+    "metragem": {
+      "type": "string",
+      "description": "Metragem em m\u00b2"
+    },
+    "edificio_pavimento": {
+      "type": "string",
+      "description": "Edif\u00edcio e pavimento"
+    },
+    "nome_arquivo": {
+      "type": "string",
+      "description": "Nome do arquivo do relat\u00f3rio"
+    },
+    "data_emissao": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de emiss\u00e3o"
+    },
+    "fase_emissao": {
+      "type": "string",
+      "enum": [
+        "1\u00aa Emiss\u00e3o",
+        "2\u00aa Emiss\u00e3o",
+        "3\u00aa Emiss\u00e3o",
+        "4\u00aa Emiss\u00e3o",
+        "5\u00aa Emiss\u00e3o"
+      ],
+      "default": "1\u00aa Emiss\u00e3o",
+      "description": "Fase de emiss\u00e3o do relat\u00f3rio"
+    },
+    "revisoes": {
+      "type": "array",
+      "description": "Tabela de revis\u00f5es",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rev": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "lista_arquivos": {
+      "type": "array",
+      "description": "Lista mestra de arquivos analisados",
+      "items": {
+        "type": "object",
+        "properties": {
+          "disciplina": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "arquivo": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "data_cadastro": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "PD",
+              "IM"
+            ],
+            "description": "OK=Aprovado, PD=Pendente, IM=Informativa"
+          },
+          "comentario_tecnico": {
+            "type": "string",
+            "description": "Coment\u00e1rio t\u00e9cnico da Interativa"
+          },
+          "resposta_cliente": {
+            "type": "string",
+            "description": "Resposta do cliente"
+          },
+          "status_resposta": {
+            "type": "string",
+            "enum": [
+              "Pendente",
+              "Respondido",
+              "Encerrado"
+            ],
+            "default": "Pendente"
+          }
+        }
+      }
+    },
+    "projetos": {
+      "type": "array",
+      "description": "Projetos de arquitetura analisados",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "acao": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "PD",
+              "IM"
+            ],
+            "description": "OK=Aprovado, PD=Pendente, IM=Informativa"
+          },
+          "comentarios": {
+            "type": "array",
+            "description": "Array de coment\u00e1rios com imagens e respostas",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "description": "Texto do coment\u00e1rio"
+                },
+                "imagens": {
+                  "type": "array",
+                  "description": "URLs das imagens anexadas",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "respostas": {
+                  "type": "array",
+                  "description": "Array de respostas do cliente",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "texto": {
+                        "type": "string",
+                        "description": "Texto da resposta"
+                      },
+                      "data": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Data e hora da resposta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "instalacoes_eletricas": {
+      "type": "array",
+      "description": "Instala\u00e7\u00f5es El\u00e9tricas analisadas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "acao": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "PD",
+              "IM"
+            ],
+            "description": "OK=Aprovado, PD=Pendente, IM=Informativa"
+          },
+          "comentarios": {
+            "type": "array",
+            "description": "Array de coment\u00e1rios com imagens e respostas",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "description": "Texto do coment\u00e1rio"
+                },
+                "imagens": {
+                  "type": "array",
+                  "description": "URLs das imagens anexadas",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "respostas": {
+                  "type": "array",
+                  "description": "Array de respostas do cliente",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "texto": {
+                        "type": "string",
+                        "description": "Texto da resposta"
+                      },
+                      "data": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Data e hora da resposta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "instalacoes_hidraulicas": {
+      "type": "array",
+      "description": "Instala\u00e7\u00f5es Hidr\u00e1ulicas analisadas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "acao": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "PD",
+              "IM"
+            ],
+            "description": "OK=Aprovado, PD=Pendente, IM=Informativa"
+          },
+          "comentarios": {
+            "type": "array",
+            "description": "Array de coment\u00e1rios com imagens e respostas",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "description": "Texto do coment\u00e1rio"
+                },
+                "imagens": {
+                  "type": "array",
+                  "description": "URLs das imagens anexadas",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "respostas": {
+                  "type": "array",
+                  "description": "Array de respostas do cliente",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "texto": {
+                        "type": "string",
+                        "description": "Texto da resposta"
+                      },
+                      "data": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Data e hora da resposta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "projeto_legal_bombeiro": {
+      "type": "array",
+      "description": "Projeto Legal Bombeiro analisado",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "acao": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "PD",
+              "IM"
+            ],
+            "description": "OK=Aprovado, PD=Pendente, IM=Informativa"
+          },
+          "comentarios": {
+            "type": "array",
+            "description": "Array de coment\u00e1rios com imagens e respostas",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "description": "Texto do coment\u00e1rio"
+                },
+                "imagens": {
+                  "type": "array",
+                  "description": "URLs das imagens anexadas",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "respostas": {
+                  "type": "array",
+                  "description": "Array de respostas do cliente",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "texto": {
+                        "type": "string",
+                        "description": "Texto da resposta"
+                      },
+                      "data": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Data e hora da resposta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "instalacoes_hvac": {
+      "type": "array",
+      "description": "Instala\u00e7\u00f5es de HVAC analisadas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "acao": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "PD",
+              "IM"
+            ],
+            "description": "OK=Aprovado, PD=Pendente, IM=Informativa"
+          },
+          "comentarios": {
+            "type": "array",
+            "description": "Array de coment\u00e1rios com imagens e respostas",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "description": "Texto do coment\u00e1rio"
+                },
+                "imagens": {
+                  "type": "array",
+                  "description": "URLs das imagens anexadas",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "respostas": {
+                  "type": "array",
+                  "description": "Array de respostas do cliente",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "texto": {
+                        "type": "string",
+                        "description": "Texto da resposta"
+                      },
+                      "data": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Data e hora da resposta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conclusao": {
+      "type": "array",
+      "description": "Conclus\u00e3o",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string"
+          },
+          "acao": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "PD",
+              "IM"
+            ],
+            "description": "OK=Aprovado, PD=Pendente, IM=Informativa"
+          },
+          "comentarios": {
+            "type": "array",
+            "description": "Array de coment\u00e1rios com imagens e respostas",
+            "items": {
+              "type": "object",
+              "properties": {
+                "texto": {
+                  "type": "string",
+                  "description": "Texto do coment\u00e1rio"
+                },
+                "imagens": {
+                  "type": "array",
+                  "description": "URLs das imagens anexadas",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "respostas": {
+                  "type": "array",
+                  "description": "Array de respostas do cliente",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "texto": {
+                        "type": "string",
+                        "description": "Texto da resposta"
+                      },
+                      "data": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Data e hora da resposta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "nota_geral": {
+      "type": "string",
+      "description": "Nota geral do relat\u00f3rio"
+    },
+    "titulo_capa": {
+      "type": "string",
+      "default": "RELAT\u00d3RIO",
+      "description": "T\u00edtulo da capa"
+    },
+    "subtitulo_capa": {
+      "type": "string",
+      "default": "Gerenciamento de Obra",
+      "description": "Subt\u00edtulo da capa"
+    },
+    "texto_rodape_capa": {
+      "type": "string",
+      "description": "Texto do rodap\u00e9 da capa"
+    },
+    "status_relatorio": {
+      "type": "string",
+      "enum": [
+        "Rascunho",
+        "Emitido",
+        "Aguardando Resposta",
+        "Respondido",
+        "Encerrado"
+      ],
+      "default": "Rascunho"
+    },
+    "consultor_responsavel": {
+      "type": "string",
+      "description": "Email do consultor respons\u00e1vel"
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "data_emissao"
+  ]
+}

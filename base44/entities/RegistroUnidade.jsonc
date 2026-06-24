@@ -1,0 +1,101 @@
+{
+  "name": "RegistroUnidade",
+  "type": "object",
+  "properties": {
+    "id_unidade": {
+      "type": "string",
+      "description": "ID da unidade"
+    },
+    "id_registro_anterior": {
+      "type": "string",
+      "description": "ID do registro anterior"
+    },
+    "item_registro": {
+      "type": "string",
+      "description": "Item do registro"
+    },
+    "descricao_registro": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o do registro"
+    },
+    "comentario_registro": {
+      "type": "string",
+      "description": "Coment\u00e1rios do registro"
+    },
+    "replica_registro": {
+      "type": "string",
+      "description": "R\u00e9plica do registro"
+    },
+    "treplica_registro": {
+      "type": "string",
+      "description": "Tr\u00e9plica do registro"
+    },
+    "foto_registro": {
+      "type": "string",
+      "description": "URL da foto do registro"
+    },
+    "comentario_foto": {
+      "type": "string",
+      "description": "Coment\u00e1rio da foto do registro"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Pendente",
+        "Em Andamento",
+        "Conclu\u00eddo",
+        "Editado",
+        "Exclu\u00eddo",
+        "Obsoleto"
+      ],
+      "default": "Pendente",
+      "description": "Status do registro"
+    },
+    "data_inclusao_registro": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data de inclus\u00e3o do registro"
+    },
+    "tipo_registro": {
+      "type": "string",
+      "enum": [
+        "Kick Off",
+        "An\u00e1lise de Projetos",
+        "Vistoria de Obras"
+      ],
+      "description": "Tipo de registro"
+    },
+    "disciplina": {
+      "type": "string",
+      "enum": [
+        "Arquitetura",
+        "Estrutura",
+        "Civil",
+        "El\u00e9trica",
+        "Hidr\u00e1ulica",
+        "Inc\u00eandio",
+        "Climatiza\u00e7\u00e3o"
+      ],
+      "description": "Disciplina do registro"
+    },
+    "emissao_registro": {
+      "type": "string",
+      "enum": [
+        "1\u00aa Emiss\u00e3o",
+        "2\u00aa Emiss\u00e3o",
+        "3\u00aa Emiss\u00e3o",
+        "4\u00aa Emiss\u00e3o",
+        "5\u00aa Emiss\u00e3o"
+      ],
+      "default": "1\u00aa Emiss\u00e3o",
+      "description": "Emiss\u00e3o do registro"
+    }
+  },
+  "required": [
+    "id_unidade",
+    "item_registro",
+    "status",
+    "tipo_registro",
+    "disciplina"
+  ]
+}

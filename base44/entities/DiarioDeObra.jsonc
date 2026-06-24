@@ -1,0 +1,154 @@
+{
+  "name": "DiarioDeObra",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "id_unidade": {
+      "type": "string",
+      "description": "ID da unidade/pavimento vinculada (opcional)"
+    },
+    "unidade_texto": {
+      "type": "string",
+      "description": "Nome da unidade/pavimento em texto livre (caso n\u00e3o selecionado na lista)"
+    },
+    "titulo_capa": {
+      "type": "string",
+      "default": "RELAT\u00d3RIO",
+      "description": "T\u00edtulo principal da capa"
+    },
+    "subtitulo_capa": {
+      "type": "string",
+      "default": "Gerenciamento de Obra",
+      "description": "Subt\u00edtulo da capa (vermelho)"
+    },
+    "texto_rodape_capa": {
+      "type": "string",
+      "description": "Texto exibido no rodap\u00e9 vermelho da capa"
+    },
+    "nome_arquivo": {
+      "type": "string",
+      "description": "Nome do arquivo para o relat\u00f3rio PDF"
+    },
+    "numero_diario": {
+      "type": "number",
+      "description": "N\u00famero sequencial do di\u00e1rio para a obra"
+    },
+    "data_diario": {
+      "type": "string",
+      "format": "date",
+      "description": "Data a que o di\u00e1rio se refere"
+    },
+    "condicao_climatica": {
+      "type": "string",
+      "description": "Condi\u00e7\u00e3o clim\u00e1tica do dia que afeta as atividades",
+      "enum": [
+        "Dias produtivos",
+        "Dias sem atividades",
+        "Dias com trabalhos prejudicados por chuva",
+        "Dias com trabalhos prejudicados por chuva do dia anterior"
+      ],
+      "default": "Dias produtivos"
+    },
+    "horas_paralisadas": {
+      "type": "number",
+      "description": "Total de horas paralisadas no dia",
+      "default": 0
+    },
+    "periodo_trabalhado": {
+      "type": "object",
+      "description": "Per\u00edodos em que houve trabalho",
+      "properties": {
+        "manha": {
+          "type": "boolean",
+          "default": false
+        },
+        "tarde": {
+          "type": "boolean",
+          "default": false
+        },
+        "noite": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "efetivo": {
+      "type": "array",
+      "description": "Lista de efetivo (m\u00e3o de obra)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "categoria": {
+            "type": "string"
+          },
+          "presente": {
+            "type": "number",
+            "default": 0
+          },
+          "ausente_com_justificativa": {
+            "type": "number",
+            "default": 0
+          },
+          "ausente_sem_justificativa": {
+            "type": "number",
+            "default": 0
+          }
+        }
+      }
+    },
+    "principais_atividades": {
+      "type": "array",
+      "description": "Lista das principais atividades em execu\u00e7\u00e3o",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ocorrencias_observacoes": {
+      "type": "string",
+      "description": "Ocorr\u00eancias, visitas, observa\u00e7\u00f5es importantes, etc."
+    },
+    "fotos": {
+      "type": "array",
+      "description": "Galeria de fotos do dia",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "legenda": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "vistos": {
+      "type": "array",
+      "description": "Lista de vistos e aprova\u00e7\u00f5es",
+      "items": {
+        "type": "object",
+        "properties": {
+          "responsavel": {
+            "type": "string",
+            "description": "Respons\u00e1vel ou \u00e1rea (ex: Ger. Obra)"
+          },
+          "data_visto": {
+            "type": "string",
+            "format": "date"
+          },
+          "nome_visto": {
+            "type": "string",
+            "description": "Nome de quem deu o visto"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "data_diario"
+  ]
+}

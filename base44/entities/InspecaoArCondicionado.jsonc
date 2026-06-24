@@ -1,0 +1,551 @@
+{
+  "name": "InspecaoArCondicionado",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento vinculado"
+    },
+    "data_inspecao": {
+      "type": "string",
+      "format": "date",
+      "description": "Data da realiza\u00e7\u00e3o da inspe\u00e7\u00e3o"
+    },
+    "titulo_capa": {
+      "type": "string",
+      "default": "RELAT\u00d3RIO",
+      "description": "T\u00edtulo principal da capa"
+    },
+    "subtitulo_capa": {
+      "type": "string",
+      "default": "Gerenciamento de Obra",
+      "description": "Subt\u00edtulo da capa (vermelho)"
+    },
+    "texto_rodape_capa": {
+      "type": "string",
+      "description": "Texto exibido no rodap\u00e9 vermelho da capa"
+    },
+    "projeto": {
+      "type": "string",
+      "description": "Nome do projeto"
+    },
+    "data_projeto": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do projeto"
+    },
+    "titulo_secao_inspecao": {
+      "type": "string",
+      "description": "T\u00edtulo personalizado da se\u00e7\u00e3o de inspe\u00e7\u00e3o f\u00edsica (padr\u00e3o global)",
+      "default": "Inspe\u00e7\u00e3o F\u00edsica - Sistema de Ar Condicionado"
+    },
+    "evaporadoras": {
+      "type": "array",
+      "description": "Lista de evaporadoras",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome_equipamento": {
+            "type": "string"
+          },
+          "fabricante": {
+            "type": "string"
+          },
+          "numero_serie": {
+            "type": "string"
+          },
+          "tensao_nominal": {
+            "type": "string"
+          },
+          "corrente_nominal": {
+            "type": "string"
+          },
+          "localizacao": {
+            "type": "string"
+          },
+          "modelo": {
+            "type": "string"
+          },
+          "vazao": {
+            "type": "string"
+          },
+          "capacidade": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "condensadoras": {
+      "type": "array",
+      "description": "Lista de condensadoras",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome_equipamento": {
+            "type": "string"
+          },
+          "fabricante": {
+            "type": "string"
+          },
+          "numero_serie": {
+            "type": "string"
+          },
+          "tensao_nominal": {
+            "type": "string"
+          },
+          "corrente_nominal": {
+            "type": "string"
+          },
+          "localizacao": {
+            "type": "string"
+          },
+          "modelo": {
+            "type": "string"
+          },
+          "vazao": {
+            "type": "string"
+          },
+          "capacidade": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "titulo_relatorio": {
+      "type": "string",
+      "description": "T\u00edtulo principal do relat\u00f3rio"
+    },
+    "subtitulo_relatorio": {
+      "type": "string",
+      "description": "Subt\u00edtulo do relat\u00f3rio"
+    },
+    "cliente": {
+      "type": "string",
+      "description": "Nome do cliente"
+    },
+    "revisao": {
+      "type": "string",
+      "description": "N\u00famero da revis\u00e3o do relat\u00f3rio"
+    },
+    "eng_responsavel": {
+      "type": "string",
+      "description": "Nome do Engenheiro Respons\u00e1vel"
+    },
+    "nome_arquivo": {
+      "type": "string",
+      "description": "Nome do arquivo (sem .pdf). Se n\u00e3o preenchido, n\u00e3o exibe no rodap\u00e9"
+    },
+    "itens_documentacao": {
+      "type": "array",
+      "description": "Itens de Documenta\u00e7\u00e3o Cadastral (\u00fanico para todo o relat\u00f3rio)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "descricao": {
+            "type": "string"
+          },
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "N\u00e3o"
+            ],
+            "default": "OK"
+          },
+          "observacoes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "comentarios_documentacao": {
+      "type": "string",
+      "description": "Coment\u00e1rios gerais sobre a documenta\u00e7\u00e3o cadastral"
+    },
+    "inspecao_evaporadora": {
+      "type": "object",
+      "description": "Inspe\u00e7\u00e3o F\u00edsica - Unidade Evaporadora",
+      "properties": {
+        "itens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "item",
+                  "comentario"
+                ],
+                "default": "item"
+              },
+              "descricao": {
+                "type": "string"
+              },
+              "resultado": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "N\u00e3o"
+                ],
+                "default": "OK"
+              },
+              "observacoes": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "fotos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "legenda": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "comentarios": {
+          "type": "string"
+        }
+      }
+    },
+    "inspecao_valvulas": {
+      "type": "object",
+      "description": "Inspe\u00e7\u00e3o F\u00edsica - V\u00e1lvulas e Tubula\u00e7\u00e3o Frigor\u00edgena",
+      "properties": {
+        "itens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "item",
+                  "comentario"
+                ],
+                "default": "item"
+              },
+              "descricao": {
+                "type": "string"
+              },
+              "resultado": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "N\u00e3o"
+                ],
+                "default": "OK"
+              },
+              "observacoes": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "fotos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "legenda": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "comentarios": {
+          "type": "string"
+        }
+      }
+    },
+    "inspecao_condensadora": {
+      "type": "object",
+      "description": "Inspe\u00e7\u00e3o F\u00edsica - Unidade Condensadora",
+      "properties": {
+        "itens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "item",
+                  "comentario"
+                ],
+                "default": "item"
+              },
+              "descricao": {
+                "type": "string"
+              },
+              "resultado": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "N\u00e3o"
+                ],
+                "default": "OK"
+              },
+              "observacoes": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "fotos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "legenda": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "comentarios": {
+          "type": "string"
+        }
+      }
+    },
+    "inspecao_eletrica": {
+      "type": "object",
+      "description": "Inspe\u00e7\u00e3o F\u00edsica - El\u00e9trica e Controles",
+      "properties": {
+        "itens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "item",
+                  "comentario"
+                ],
+                "default": "item"
+              },
+              "descricao": {
+                "type": "string"
+              },
+              "resultado": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "N\u00e3o"
+                ],
+                "default": "OK"
+              },
+              "observacoes": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "fotos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "legenda": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "comentarios": {
+          "type": "string"
+        }
+      }
+    },
+    "inspecao_sensores": {
+      "type": "object",
+      "description": "Inspe\u00e7\u00e3o F\u00edsica - Sensores e Controles",
+      "properties": {
+        "itens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "item",
+                  "comentario"
+                ],
+                "default": "item"
+              },
+              "descricao": {
+                "type": "string"
+              },
+              "resultado": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "N\u00e3o"
+                ],
+                "default": "OK"
+              },
+              "observacoes": {
+                "type": "string"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "fotos": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "legenda": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "comentarios": {
+          "type": "string"
+        }
+      }
+    },
+    "locais": {
+      "type": "array",
+      "description": "Locais de inspe\u00e7\u00e3o (Ex: T\u00e9rreo, 1\u00ba andar, etc) - DEPRECATED",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome_local": {
+            "type": "string"
+          },
+          "titulo_secao": {
+            "type": "string",
+            "description": "T\u00edtulo personalizado da se\u00e7\u00e3o de inspe\u00e7\u00e3o para este local espec\u00edfico",
+            "default": "Inspe\u00e7\u00e3o F\u00edsica - Sistema de Ar Condicionado"
+          },
+          "comentarios": {
+            "type": "string",
+            "description": "Coment\u00e1rios gerais sobre o local"
+          },
+          "itens_inspecao": {
+            "type": "array",
+            "description": "Itens de Inspe\u00e7\u00e3o F\u00edsica",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "item",
+                    "comentario"
+                  ],
+                  "default": "item",
+                  "description": "Tipo do item: 'item' para checklist normal, 'comentario' para campo de coment\u00e1rios"
+                },
+                "descricao": {
+                  "type": "string"
+                },
+                "resultado": {
+                  "type": "string",
+                  "enum": [
+                    "OK",
+                    "N\u00e3o"
+                  ],
+                  "default": "OK"
+                },
+                "observacoes": {
+                  "type": "string"
+                },
+                "texto": {
+                  "type": "string",
+                  "description": "Texto do coment\u00e1rio (usado quando tipo = 'comentario')"
+                },
+                "fotos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "legenda": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "observacoes_gerais": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es gerais do relat\u00f3rio"
+    },
+    "assinaturas": {
+      "type": "array",
+      "description": "Assinaturas dos respons\u00e1veis",
+      "items": {
+        "type": "object",
+        "properties": {
+          "parte": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "assinatura_imagem": {
+            "type": "string",
+            "description": "URL da imagem da assinatura"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "data_inspecao",
+    "titulo_relatorio"
+  ]
+}

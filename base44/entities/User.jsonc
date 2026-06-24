@@ -1,0 +1,21 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "perfil_cliente": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se verdadeiro, o usu\u00e1rio \u00e9 um cliente com acesso limitado"
+    },
+    "empreendimentos_vinculados": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs dos empreendimentos que o cliente pode visualizar"
+    }
+  },
+  "required": [
+    "empreendimentos_vinculados"
+  ]
+}

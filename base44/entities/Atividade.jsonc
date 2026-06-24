@@ -1,0 +1,55 @@
+{
+  "name": "Atividade",
+  "type": "object",
+  "properties": {
+    "funcao": {
+      "type": "string",
+      "description": "Fun\u00e7\u00e3o ou cargo respons\u00e1vel pela atividade"
+    },
+    "descricao_atividade": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada da atividade"
+    },
+    "recorrencia": {
+      "type": "string",
+      "enum": [
+        "\u00danica",
+        "Di\u00e1ria",
+        "Semanal",
+        "Mensal",
+        "Anual"
+      ],
+      "default": "\u00danica",
+      "description": "Padr\u00e3o de repeti\u00e7\u00e3o da atividade"
+    },
+    "frequencia": {
+      "type": "string",
+      "description": "Detalhes da frequ\u00eancia (ex: JSON de dias da semana para 'Semanal')"
+    },
+    "tempo_estimado_horas": {
+      "type": "number",
+      "description": "Tempo estimado para a conclus\u00e3o da atividade em horas"
+    },
+    "id_empreendimento": {
+      "type": "string",
+      "description": "ID do empreendimento relacionado (opcional)"
+    },
+    "nome_empreendimento": {
+      "type": "string",
+      "description": "Nome do empreendimento (preenchido automaticamente)"
+    },
+    "id_unidade": {
+      "type": "string",
+      "description": "ID da unidade relacionada (opcional)"
+    },
+    "nome_unidade": {
+      "type": "string",
+      "description": "Nome da unidade (preenchido automaticamente)"
+    }
+  },
+  "required": [
+    "funcao",
+    "descricao_atividade",
+    "tempo_estimado_horas"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "DocumentosUnidade",
+  "type": "object",
+  "properties": {
+    "id_unidade": {
+      "type": "string",
+      "description": "ID da unidade vinculada"
+    },
+    "numero_documento": {
+      "type": "string",
+      "description": "N\u00famero de identifica\u00e7\u00e3o do documento"
+    },
+    "nome_documento": {
+      "type": "string",
+      "description": "Nome ou t\u00edtulo do documento"
+    },
+    "arquivo": {
+      "type": "string",
+      "description": "URL do arquivo armazenado"
+    }
+  },
+  "required": [
+    "id_unidade",
+    "nome_documento",
+    "arquivo"
+  ]
+}

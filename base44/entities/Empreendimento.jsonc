@@ -1,0 +1,184 @@
+{
+  "name": "Empreendimento",
+  "type": "object",
+  "properties": {
+    "nome_empreendimento": {
+      "type": "string",
+      "description": "Nome do empreendimento"
+    },
+    "os_number": {
+      "type": "string",
+      "description": "N\u00famero da Ordem de Servi\u00e7o (OS)"
+    },
+    "sigla_obra": {
+      "type": "string",
+      "description": "Sigla para identifica\u00e7\u00e3o da obra no relat\u00f3rio"
+    },
+    "data_inicio_contrato": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de in\u00edcio do contrato"
+    },
+    "termino_obra_previsto": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de t\u00e9rmino prevista da obra"
+    },
+    "data_sem_entrega": {
+      "type": "string",
+      "format": "date",
+      "description": "Data 'Sem Entrega'"
+    },
+    "data_termino_contrato": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de t\u00e9rmino do contrato"
+    },
+    "valor_contratual": {
+      "type": "string",
+      "description": "Valor total do contrato"
+    },
+    "prazo_contratual_dias": {
+      "type": "number",
+      "description": "Prazo total do contrato em dias"
+    },
+    "endereco_empreendimento": {
+      "type": "string",
+      "description": "Endere\u00e7o do empreendimento"
+    },
+    "ano_entrega": {
+      "type": "string",
+      "description": "Ano de entrega do empreendimento"
+    },
+    "idade_imovel": {
+      "type": "number",
+      "description": "Idade do im\u00f3vel em anos"
+    },
+    "estilo_arquitetonico": {
+      "type": "string",
+      "description": "Estilo arquitet\u00f4nico do empreendimento"
+    },
+    "foto_empreendimento": {
+      "type": "string",
+      "description": "URL da foto principal do empreendimento"
+    },
+    "fotos_empreendimento": {
+      "type": "array",
+      "description": "Array de URLs das fotos do empreendimento",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "legenda": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cli_empreendimento": {
+      "type": "string",
+      "description": "Cliente principal do empreendimento"
+    },
+    "texto_capa_rodape": {
+      "type": "string",
+      "description": "Texto a ser exibido no rodap\u00e9 da capa do relat\u00f3rio"
+    },
+    "logo_responsavel": {
+      "type": "string",
+      "description": "URL da logo do respons\u00e1vel pelo empreendimento (ex: CBRE, Cushman & Wakefield, etc.)"
+    },
+    "contatos_proprietario": {
+      "type": "array",
+      "description": "Lista de contatos do propriet\u00e1rio, CBRE, etc.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "telefone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bm_contato": {
+      "type": "string",
+      "description": "Informa\u00e7\u00f5es do BM e contato"
+    },
+    "mantenedor_contato": {
+      "type": "string",
+      "description": "Informa\u00e7\u00f5es do mantenedor e contato"
+    },
+    "projetistas_contatos": {
+      "type": "string",
+      "description": "Informa\u00e7\u00f5es dos projetistas e contatos"
+    },
+    "quantidade_pavimentos": {
+      "type": "number",
+      "description": "Quantidade de pavimentos do empreendimento"
+    },
+    "quantidade_conjuntos": {
+      "type": "number",
+      "description": "Quantidade de conjuntos do empreendimento"
+    },
+    "particularidades": {
+      "type": "string",
+      "description": "Particularidades do projeto"
+    },
+    "informacoes_tecnicas": {
+      "type": "array",
+      "description": "Tabela de informa\u00e7\u00f5es e documentos t\u00e9cnicos",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ano_entrega_item": {
+            "type": "string"
+          },
+          "documento_informacao": {
+            "type": "string"
+          },
+          "descritivos": {
+            "type": "array",
+            "description": "Array de descritivos com campos individuais",
+            "items": {
+              "type": "object",
+              "properties": {
+                "descricao": {
+                  "type": "string"
+                },
+                "area_descritivo": {
+                  "type": "string"
+                },
+                "informacao_descritivo": {
+                  "type": "string"
+                },
+                "ano_emissao_validade": {
+                  "type": "string"
+                },
+                "status_ok": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "obs": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "nome_empreendimento"
+  ]
+}

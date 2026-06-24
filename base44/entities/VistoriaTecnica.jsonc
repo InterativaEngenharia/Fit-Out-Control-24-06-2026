@@ -1,0 +1,462 @@
+{
+  "name": "VistoriaTecnica",
+  "type": "object",
+  "properties": {
+    "id_empreendimento": {
+      "type": "string"
+    },
+    "data_vistoria": {
+      "type": "string",
+      "format": "date"
+    },
+    "titulo_capa": {
+      "type": "string",
+      "default": "RELAT\u00d3RIO"
+    },
+    "subtitulo_capa": {
+      "type": "string",
+      "default": "Vistoria T\u00e9cnica"
+    },
+    "texto_rodape_capa": {
+      "type": "string"
+    },
+    "titulo_vistoria": {
+      "type": "string"
+    },
+    "descricao_vistoria": {
+      "type": "string"
+    },
+    "titulo_relatorio": {
+      "type": "string"
+    },
+    "subtitulo_relatorio": {
+      "type": "string"
+    },
+    "cliente": {
+      "type": "string"
+    },
+    "endereco": {
+      "type": "string"
+    },
+    "revisao": {
+      "type": "string"
+    },
+    "eng_responsavel": {
+      "type": "string"
+    },
+    "consultor_responsavel": {
+      "type": "string",
+      "description": "Nome do consultor respons\u00e1vel pelo relat\u00f3rio"
+    },
+    "data_relatorio": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de emiss\u00e3o do relat\u00f3rio"
+    },
+    "nome_arquivo": {
+      "type": "string"
+    },
+    "foto_localizacao": {
+      "type": "string"
+    },
+    "objetivo": {
+      "type": "string"
+    },
+    "instalacoes_geral": {
+      "type": "string"
+    },
+    "foto_layout_proposto": {
+      "type": "string",
+      "description": "URL da imagem do layout proposto (legado)"
+    },
+    "fotos_layout_proposto": {
+      "type": "array",
+      "description": "Lista de fotos do layout proposto com legendas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "legenda": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lista_documentos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "des": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "arquivo": {
+            "type": "string"
+          },
+          "rev": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "normas_tecnicas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "norma": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "itens_documentacao": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "descricao": {
+            "type": "string"
+          },
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "N\u00e3o"
+            ],
+            "default": "OK"
+          },
+          "observacoes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "comentarios_documentacao": {
+      "type": "string"
+    },
+    "locais": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome_local": {
+            "type": "string"
+          },
+          "nome_local_exibicao": {
+            "type": "string"
+          },
+          "is_sub_local": {
+            "type": "boolean",
+            "default": false
+          },
+          "descricao_geral": {
+            "type": "string"
+          },
+          "comentarios": {
+            "type": "string"
+          },
+          "fotos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "legenda": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "itens_inspecao": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "item",
+                    "comentario"
+                  ],
+                  "default": "item"
+                },
+                "descricao": {
+                  "type": "string"
+                },
+                "resultado": {
+                  "type": "string",
+                  "enum": [
+                    "OK",
+                    "N/OK",
+                    "N\u00e3o"
+                  ],
+                  "default": "OK"
+                },
+                "observacoes": {
+                  "type": "string"
+                },
+                "texto": {
+                  "type": "string"
+                },
+                "fotos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "legenda": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quadros_gerais": {
+      "type": "array",
+      "description": "T\u00f3pico de Quadros Gerais",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nome_topico": {
+            "type": "string"
+          },
+          "nome_local": {
+            "type": "string"
+          },
+          "nomenclatura": {
+            "type": "string"
+          },
+          "fotos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "legenda": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "descricao": {
+                  "type": "string"
+                },
+                "comentarios": {
+                  "type": "string"
+                },
+                "resultado": {
+                  "type": "string",
+                  "enum": [
+                    "OK",
+                    "PD",
+                    "SG",
+                    "N/OK"
+                  ],
+                  "default": "OK"
+                }
+              }
+            }
+          },
+          "itens_analisados": {
+            "type": "string"
+          },
+          "notas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "elevadores_monta_carga": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero_item": {
+            "type": "string"
+          },
+          "foto_item": {
+            "type": "string"
+          },
+          "local": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "comentarios": {
+            "type": "string"
+          },
+          "resultado": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "PD",
+              "SG",
+              "N/OK"
+            ],
+            "default": "OK"
+          },
+          "fotos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "legenda": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "subitens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "numero_subitem": {
+                  "type": "string"
+                },
+                "descricao": {
+                  "type": "string"
+                },
+                "comentarios": {
+                  "type": "string"
+                },
+                "resultado": {
+                  "type": "string",
+                  "enum": [
+                    "OK",
+                    "PD",
+                    "SG",
+                    "N/OK"
+                  ],
+                  "default": "OK"
+                },
+                "fotos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "legenda": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conclusao_final": {
+      "type": "string"
+    },
+    "conclusao": {
+      "type": "string",
+      "enum": [
+        "Aprovado com totalidade",
+        "Aprovado com ressalvas",
+        "Reprovado",
+        ""
+      ]
+    },
+    "assinaturas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "parte": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "assinatura_imagem": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "capa_area_top": {
+      "type": "string"
+    },
+    "capa_area_right": {
+      "type": "string"
+    },
+    "capa_area_left": {
+      "type": "string"
+    },
+    "capa_area_width": {
+      "type": "string"
+    },
+    "capa_area_align": {
+      "type": "string"
+    },
+    "capa_area_bg": {
+      "type": "string"
+    },
+    "capa_area_padding": {
+      "type": "string"
+    },
+    "capa_area_radius": {
+      "type": "string"
+    },
+    "capa_area_titulo_font_size": {
+      "type": "string"
+    },
+    "capa_area_titulo_color": {
+      "type": "string"
+    },
+    "capa_area_titulo_margin_bottom": {
+      "type": "string"
+    },
+    "capa_area_subtitulo_font_size": {
+      "type": "string"
+    },
+    "capa_area_subtitulo_color": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id_empreendimento",
+    "data_vistoria",
+    "titulo_relatorio"
+  ]
+}
